@@ -64,7 +64,7 @@ class PurchaseControllerTests {
 	void setUp() {
 		packageId = packages.save(new WifiPackage("Test package", 60, 250, true)).getId();
 		when(provider.name()).thenReturn("test");
-		when(provider.initiate(anyLong(), anyString(), anyInt())).thenReturn("REF-1");
+		when(provider.initiate(anyLong(), anyString(), anyInt())).thenReturn("REF-1", "REF-2"); // a new reference each time
 	}
 
 	@Test

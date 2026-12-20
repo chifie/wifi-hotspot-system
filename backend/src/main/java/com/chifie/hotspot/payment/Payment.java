@@ -1,5 +1,7 @@
 package com.chifie.hotspot.payment;
 
+import java.time.Instant;
+
 import com.chifie.hotspot.customer.Customer;
 import com.chifie.hotspot.device.Device;
 import com.chifie.hotspot.packages.WifiPackage;
@@ -51,6 +53,12 @@ public class Payment {
 	@Column(length = 100)
 	private String providerRef;
 
+	/** The mobile-money transaction ID; empty until the provider reports it. */
+	@Column(unique = true, length = 100)
+	private String transactionId;
+
+	private Instant confirmedAt;
+
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 10)
 	private PaymentStatus status;
@@ -69,6 +77,18 @@ public class Payment {
 	}
 
 	public void pushRefused() {
+		this.status = PaymentStatus.FAILED;
+	}
+
+	void confirm(String transactionId) {
+		this.transactionId = transactionId;
+		this.confirmedAt = Instant.now();
+		this.status = PaymentStatus.SUCCESS;
+	}
+
+	/** Keeps the transaction ID, if money moved, so the owner can review it. */
+	void fail(String transactionId) {
+		this.transactionId = transactionId;
 		this.status = PaymentStatus.FAILED;
 	}
 
