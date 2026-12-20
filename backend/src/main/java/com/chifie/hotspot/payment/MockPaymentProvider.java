@@ -4,6 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import java.util.Optional;
 import java.util.UUID;
 
 import javax.crypto.Mac;
@@ -69,6 +70,12 @@ public class MockPaymentProvider implements PaymentProvider {
 		}
 		return new PaymentResult(notification.reference(), notification.transactionId(),
 				notification.amountTzs(), success);
+	}
+
+	/** The pretend customer never answers; use the dev confirm endpoint to answer for them. */
+	@Override
+	public Optional<PaymentResult> checkStatus(String providerRef) {
+		return Optional.empty();
 	}
 
 	/** HMAC-SHA256 as lower-case hex: only someone who knows the secret can produce it. */

@@ -1,5 +1,7 @@
 package com.chifie.hotspot.payment;
 
+import java.util.Optional;
+
 import org.springframework.http.HttpHeaders;
 
 /**
@@ -24,5 +26,11 @@ public interface PaymentProvider {
 	 * @throws MalformedWebhookException when the content cannot be understood
 	 */
 	PaymentResult verifyWebhook(byte[] body, HttpHeaders headers);
+
+	/**
+	 * Asks the provider what happened to a payment, for when no webhook arrived.
+	 * @return the final result, or empty while the customer has not answered yet
+	 */
+	Optional<PaymentResult> checkStatus(String providerRef);
 
 }

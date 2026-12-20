@@ -59,6 +59,10 @@ public class Payment {
 
 	private Instant confirmedAt;
 
+	/** Filled in by the database default, so Java only reads it. */
+	@Column(insertable = false, updatable = false)
+	private Instant createdAt;
+
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 10)
 	private PaymentStatus status;
@@ -84,6 +88,10 @@ public class Payment {
 		this.transactionId = transactionId;
 		this.confirmedAt = Instant.now();
 		this.status = PaymentStatus.SUCCESS;
+	}
+
+	void expire() {
+		this.status = PaymentStatus.EXPIRED;
 	}
 
 	/** Keeps the transaction ID, if money moved, so the owner can review it. */

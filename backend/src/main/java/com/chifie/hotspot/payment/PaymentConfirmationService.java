@@ -51,4 +51,15 @@ public class PaymentConfirmationService {
 		return payment.getStatus();
 	}
 
+	/** Checks the status again under the lock, in case a webhook has just confirmed it. */
+	@Transactional
+	public void expireIfPending(Long paymentId) {
+		payments.findLockedById(paymentId)
+				.filter(payment -> payment.getStatus() == PaymentStatus.PENDING)
+				.ifPresent(payment -> {
+					payment.expire();
+					log.info("Payment {} expired", paymentId);
+				});
+	}
+
 }
