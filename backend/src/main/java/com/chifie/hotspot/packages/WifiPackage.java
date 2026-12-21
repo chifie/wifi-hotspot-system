@@ -40,4 +40,11 @@ public class WifiPackage {
 		this.active = active;
 	}
 
+	public void update(String name, int durationMinutes, int priceTzs, boolean active) {
+		this.name = name;
+		this.durationMinutes = durationMinutes;
+		this.priceTzs = priceTzs;
+		this.active = active;
+	}
+
 }
