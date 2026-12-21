@@ -1,5 +1,6 @@
 package com.chifie.hotspot.portal;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -18,10 +19,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class PurchaseController {
 
 	private final PurchaseService purchases;
+	private final PortalLimits limits;
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public PurchaseResponse start(@Valid @RequestBody PurchaseRequest request) {
+	public PurchaseResponse start(@Valid @RequestBody PurchaseRequest request, HttpServletRequest http) {
+		limits.checkPurchase(http.getRemoteAddr(), request.normalisedMac(), request.normalisedPhone());
 		return purchases.start(request);
 	}
 
