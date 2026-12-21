@@ -1,0 +1,106 @@
+import type { WifiPackage } from './api'
+
+export type Language = 'sw' | 'en'
+
+const sw = {
+  loading: 'Inapakia…',
+  back: 'Rudi',
+  choosePackage: 'Chagua kifurushi',
+  chooseHint: 'Muda unaanza mara tu malipo yakithibitishwa.',
+  noPackages: 'Hakuna vifurushi kwa sasa. Jaribu tena baadaye.',
+  timeIsUp: 'Muda wako umeisha. Chagua kifurushi ili kuendelea.',
+  next: 'Endelea',
+  alreadyPaid: 'Nimeshalipa',
+  payTitle: 'Lipa kwa simu',
+  change: 'Badilisha',
+  phone: 'Namba ya simu',
+  networks: 'M-Pesa, Mixx by Yas, Airtel Money',
+  phoneInvalid: 'Namba ya simu si sahihi',
+  pay: 'Lipa',
+  waitingTitle: 'Thibitisha malipo kwenye simu yako',
+  waitingText: 'Weka PIN yako kwenye ujumbe uliotumwa kwa simu yako.',
+  waitingOffline: 'Mtandao unasumbua. Tunaendelea kujaribu…',
+  cancel: 'Ghairi',
+  connectedTitle: 'Umeunganishwa',
+  connectedText: 'Internet inaweza kuchukua sekunde chache kuwaka.',
+  timeLeft: 'Muda uliobaki',
+  package: 'Kifurushi',
+  endsAt: 'Muda unaisha',
+  addTime: 'Ongeza muda',
+  restoreText: 'Tumia hii kama simu yako imeomba malipo tena.',
+  transaction: 'Namba ya muamala',
+  transactionHint: 'Iko kwenye SMS ya malipo.',
+  required: 'Jaza sehemu hii',
+  restoreButton: 'Rudisha huduma',
+  notFound: 'Hatukupata malipo yanayotumika',
+  alreadyActive: 'Simu hii tayari ina muda wa internet',
+  failedTitle: 'Malipo hayajakamilika',
+  failedText: 'Malipo yameshindikana au muda umeisha.',
+  tryAgain: 'Jaribu tena',
+  noDeviceTitle: 'Hatukuitambua simu yako',
+  noDeviceText: 'Zima Wi-Fi, iwashe tena, kisha ujiunge na mtandao huu upya.',
+  offlineTitle: 'Huduma haipatikani',
+  offlineText: 'Subiri kidogo, kisha ujaribu tena.',
+  blocked: 'Simu hii imezuiwa. Wasiliana na mwenye Wi-Fi.',
+  tooMany: 'Umejaribu mara nyingi. Subiri dakika 10, kisha ujaribu tena.',
+  packageGone: 'Kifurushi hiki hakipatikani tena. Chagua kingine.',
+  paymentNotStarted: 'Imeshindikana kuanzisha malipo. Jaribu tena.',
+  network: 'Mtandao unasumbua. Jaribu tena.',
+}
+
+const en: typeof sw = {
+  loading: 'Loading…',
+  back: 'Back',
+  choosePackage: 'Choose a package',
+  chooseHint: 'Your time starts as soon as the payment is confirmed.',
+  noPackages: 'There are no packages right now. Please try again later.',
+  timeIsUp: 'Your time is up. Choose a package to continue.',
+  next: 'Continue',
+  alreadyPaid: 'I already paid',
+  payTitle: 'Pay by phone',
+  change: 'Change',
+  phone: 'Phone number',
+  networks: 'M-Pesa, Mixx by Yas, Airtel Money',
+  phoneInvalid: 'This phone number is not correct',
+  pay: 'Pay',
+  waitingTitle: 'Approve the payment on your phone',
+  waitingText: 'Enter your PIN in the message sent to your phone.',
+  waitingOffline: 'The connection is weak. We are still trying…',
+  cancel: 'Cancel',
+  connectedTitle: 'You are connected',
+  connectedText: 'The internet may take a few seconds to start.',
+  timeLeft: 'Time left',
+  package: 'Package',
+  endsAt: 'Ends',
+  addTime: 'Add time',
+  restoreText: 'Use this if your phone is asked to pay again.',
+  transaction: 'Transaction ID',
+  transactionHint: 'You can find it in the payment SMS.',
+  required: 'Please fill this in',
+  restoreButton: 'Restore my time',
+  notFound: 'We found no active payment',
+  alreadyActive: 'This device already has internet time',
+  failedTitle: 'Payment not completed',
+  failedText: 'The payment failed or took too long.',
+  tryAgain: 'Try again',
+  noDeviceTitle: 'We could not recognise your device',
+  noDeviceText: 'Turn Wi-Fi off and on, then join this network again.',
+  offlineTitle: 'Service unavailable',
+  offlineText: 'Wait a moment, then try again.',
+  blocked: 'This device is blocked. Contact the Wi-Fi owner.',
+  tooMany: 'Too many attempts. Wait 10 minutes, then try again.',
+  packageGone: 'This package is no longer available. Choose another one.',
+  paymentNotStarted: 'The payment could not be started. Try again.',
+  network: 'The connection is weak. Try again.',
+}
+
+export const texts = { sw, en }
+export type Text = typeof sw
+
+/** The backend stores Swahili names, so English names are made from the duration. */
+export function packageName(item: WifiPackage, language: Language): string {
+  if (language === 'sw') return item.name
+  const hours = item.durationMinutes / 60
+  if (!Number.isInteger(hours)) return `${item.durationMinutes} minutes`
+  return hours === 1 ? '1 hour' : `${hours} hours`
+}
