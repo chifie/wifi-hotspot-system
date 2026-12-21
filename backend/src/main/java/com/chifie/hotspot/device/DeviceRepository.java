@@ -10,6 +10,10 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
 
 	Optional<Device> findByMac(String mac);
 
+	@Modifying
+	@Query(value = "INSERT INTO devices (mac) VALUES (:mac) ON CONFLICT (mac) DO NOTHING", nativeQuery = true)
+	void insertIfMissing(String mac);
+
 	/** Adds a new device, or updates last_seen when the MAC is already known. */
 	@Modifying
 	@Query(value = "INSERT INTO devices (mac) VALUES (:mac) ON CONFLICT (mac) DO UPDATE SET last_seen = now()",

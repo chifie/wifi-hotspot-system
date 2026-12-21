@@ -13,8 +13,8 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
-	/** Loads the payment and its package in one query. */
-	@EntityGraph(attributePaths = "wifiPackage")
+	/** Loads the payment with its package and session in one query. */
+	@EntityGraph(attributePaths = { "wifiPackage", "session" })
 	Optional<Payment> findWithWifiPackageById(Long id);
 
 	/** Locks the row (SELECT ... FOR UPDATE) until the transaction ends. */
@@ -27,6 +27,8 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
 
 	List<Payment> findTop100ByStatusAndProviderAndCreatedAtBeforeOrderByCreatedAt(PaymentStatus status,
 			String provider, Instant createdBefore);
+
+	Optional<Payment> findByTransactionIdAndStatus(String transactionId, PaymentStatus status);
 
 	boolean existsByTransactionId(String transactionId);
 

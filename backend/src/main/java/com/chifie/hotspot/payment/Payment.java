@@ -5,6 +5,7 @@ import java.time.Instant;
 import com.chifie.hotspot.customer.Customer;
 import com.chifie.hotspot.device.Device;
 import com.chifie.hotspot.packages.WifiPackage;
+import com.chifie.hotspot.session.WifiSession;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -42,6 +43,11 @@ public class Payment {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "device_id")
 	private Device device;
+
+	/** The session this payment bought time on; empty until the payment succeeds. */
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "session_id")
+	private WifiSession session;
 
 	/** Copied from the package, so a later price change does not alter old payments. */
 	@Column(nullable = false)
@@ -88,6 +94,10 @@ public class Payment {
 		this.transactionId = transactionId;
 		this.confirmedAt = Instant.now();
 		this.status = PaymentStatus.SUCCESS;
+	}
+
+	public void assignTo(WifiSession session) {
+		this.session = session;
 	}
 
 	void expire() {
