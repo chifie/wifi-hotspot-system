@@ -1,5 +1,6 @@
 package com.chifie.hotspot.payment;
 
+import com.chifie.hotspot.session.SessionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -14,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class PaymentConfirmationService {
 
 	private final PaymentRepository payments;
+	private final SessionService sessions;
 
 	/**
 	 * Applies a verified result once. The row is locked, so if the same webhook
@@ -47,6 +49,7 @@ public class PaymentConfirmationService {
 			return payment.getStatus();
 		}
 		payment.confirm(result.transactionId());
+		sessions.activate(payment);
 		log.info("Payment {} confirmed", payment.getId());
 		return payment.getStatus();
 	}

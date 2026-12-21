@@ -31,10 +31,12 @@ public class DevPaymentController {
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment not found"));
 		PaymentResult result = new PaymentResult(payment.getProviderRef(), "DEV-" + UUID.randomUUID(),
 				payment.getAmountTzs(), success);
-		return new ConfirmResponse(id, confirmations.apply(payment.getProvider(), result));
+		PaymentStatus status = confirmations.apply(payment.getProvider(), result);
+		String transactionId = payments.findById(id).map(Payment::getTransactionId).orElse(null);
+		return new ConfirmResponse(id, status, transactionId);
 	}
 
-	public record ConfirmResponse(Long id, PaymentStatus status) {
+	public record ConfirmResponse(Long id, PaymentStatus status, String transactionId) {
 	}
 
 }
