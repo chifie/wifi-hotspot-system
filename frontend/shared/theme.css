@@ -1,0 +1,98 @@
+/* The one place where colours are defined. Both apps import this file.
+   Dark mode follows the device, unless data-theme on <html> says otherwise. */
+:root {
+  color-scheme: light;
+  --background: #e8f4fd;
+  --surface: #ffffff;
+  --surface-selected: #e8f4fd;
+  --border: #bfe0f7;
+  --text: #0b3c5d;
+  --text-muted: #456c88;
+  --primary: #38a8f0;
+  --on-primary: #0b3c5d;
+  --link: #0b6ba8;
+  --success: #22a06b;
+  --success-text: #16794f;
+  --error: #e5484d;
+  --error-text: #c62a2f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --background: #0a1929;
+    --surface: #10263b;
+    --surface-selected: #173a57;
+    --border: #1f4360;
+    --text: #e6f3fc;
+    --text-muted: #9cc3df;
+    --primary: #5bb8f5;
+    --on-primary: #06263d;
+    --link: #5bb8f5;
+    --success: #4cc38a;
+    --success-text: #4cc38a;
+    --error: #ff8a8e;
+    --error-text: #ff8a8e;
+  }
+}
+
+/* The same dark values, for when the admin picks dark with the switch. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0a1929;
+  --surface: #10263b;
+  --surface-selected: #173a57;
+  --border: #1f4360;
+  --text: #e6f3fc;
+  --text-muted: #9cc3df;
+  --primary: #5bb8f5;
+  --on-primary: #06263d;
+  --link: #5bb8f5;
+  --success: #4cc38a;
+  --success-text: #4cc38a;
+  --error: #ff8a8e;
+  --error-text: #ff8a8e;
+}
+
+/* Gives Tailwind classes such as bg-surface and text-muted. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-selected: var(--surface-selected);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-error: var(--error);
+  --color-error-text: var(--error-text);
+  --font-sans: system-ui, Roboto, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--text);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 2s !important;
+      transition: none !important;
+    }
+  }
+}
