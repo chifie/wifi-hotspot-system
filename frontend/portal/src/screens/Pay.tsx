@@ -4,7 +4,7 @@ import type { WifiPackage } from '../api'
 import { cleanPhone, price } from '../format'
 import { packageName } from '../text'
 import type { Language, Text } from '../text'
-import { Button, Card, Field, LinkButton, Problem, Title } from '../ui'
+import { Button, Field, LinkButton, Problem, Title } from '../ui'
 
 interface Props {
   t: Text
@@ -53,17 +53,17 @@ export function Pay({ t, language, mac, item, onStarted, onBack }: Props) {
       }}
     >
       <Title>{t.payTitle}</Title>
-      <Card>
+      <div className="rounded-2xl bg-selected px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <p>
-            <span className="block text-lg font-semibold">{packageName(item, language)}</span>
+            <span className="block text-lg font-bold">{packageName(item, language)}</span>
             <span className="text-muted">{price(item.priceTzs)}</span>
           </p>
           <LinkButton onClick={onBack} disabled={busy}>
             {t.change}
           </LinkButton>
         </div>
-      </Card>
+      </div>
       <Field
         label={t.phone}
         hint={t.networks}
