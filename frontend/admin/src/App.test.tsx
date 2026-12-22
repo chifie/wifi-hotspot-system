@@ -6,7 +6,8 @@ import { setToken } from './session'
 
 // jsdom has no matchMedia, and the theme needs it as soon as the app is loaded.
 vi.hoisted(() => {
-  window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) as never
+  window.matchMedia = (query: string) =>
+    ({ matches: query.includes('reduced-motion'), addEventListener() {}, removeEventListener() {} }) as never
 })
 
 const session = {
@@ -64,6 +65,16 @@ async function logIn(password: string) {
 test('a wrong password shows the reason', async () => {
   await logIn('nope')
   expect(await screen.findByText('Wrong username or password')).toBeTruthy()
+})
+
+test('the eye shows and hides the password', async () => {
+  render(<App />)
+  const field = screen.getByLabelText('Password')
+  expect(field.getAttribute('type')).toBe('password')
+  await userEvent.click(screen.getByRole('button', { name: 'Show password' }))
+  expect(field.getAttribute('type')).toBe('text')
+  await userEvent.click(screen.getByRole('button', { name: 'Hide password' }))
+  expect(field.getAttribute('type')).toBe('password')
 })
 
 test('login opens the page, and a session is revoked only after confirming', async () => {
