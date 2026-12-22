@@ -15,6 +15,10 @@
   --success-text: #16794f;
   --error: #e5484d;
   --error-text: #c62a2f;
+  --hero: #38a8f0;
+  --on-hero: #0b3c5d;
+  --hero-line: #ffffff;
+  --soft: 0 14px 36px -16px rgb(11 60 93 / 0.28);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,6 +37,10 @@
     --success-text: #4cc38a;
     --error: #ff8a8e;
     --error-text: #ff8a8e;
+    --hero: #123f61;
+    --on-hero: #e6f3fc;
+    --hero-line: #5bb8f5;
+    --soft: 0 14px 36px -16px rgb(0 0 0 / 0.7);
   }
 }
 
@@ -52,6 +60,10 @@
   --success-text: #4cc38a;
   --error: #ff8a8e;
   --error-text: #ff8a8e;
+  --hero: #123f61;
+  --on-hero: #e6f3fc;
+  --hero-line: #5bb8f5;
+  --soft: 0 14px 36px -16px rgb(0 0 0 / 0.7);
 }
 
 /* Gives Tailwind classes such as bg-surface and text-muted. */
@@ -69,6 +81,10 @@
   --color-success-text: var(--success-text);
   --color-error: var(--error);
   --color-error-text: var(--error-text);
+  --color-hero: var(--hero);
+  --color-on-hero: var(--on-hero);
+  --color-hero-line: var(--hero-line);
+  --shadow-soft: var(--soft);
   --font-sans: system-ui, Roboto, 'Segoe UI', sans-serif;
 }
 
