@@ -3,6 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
 
+// jsdom has no matchMedia. Asking for calm also keeps animations out of the tests.
+vi.hoisted(() => {
+  window.matchMedia = (query: string) =>
+    ({ matches: query.includes('reduced-motion'), addEventListener() {}, removeEventListener() {} }) as never
+})
+
 const packages = [
   { id: 1, name: 'Masaa 6', durationMinutes: 360, priceTzs: 500 },
   { id: 2, name: 'Masaa 24', durationMinutes: 1440, priceTzs: 1000 },
@@ -70,6 +76,22 @@ test('a failed payment can be tried again', async () => {
   await buySecondPackage()
   await userEvent.click(await screen.findByRole('button', { name: 'Jaribu tena' }))
   expect(await screen.findByRole('heading', { name: 'Chagua kifurushi' })).toBeTruthy()
+})
+
+test('the demo can approve a payment', async () => {
+  answers.purchases = { id: 7, status: 'PENDING' }
+  await buySecondPackage()
+  await userEvent.click(await screen.findByRole('button', { name: 'Weka PIN na ulipe' }))
+  expect(sent.at(-1)?.url).toBe('/api/dev/payments/7/confirm?success=true')
+})
+
+test('the theme switch changes the colours and is remembered', async () => {
+  render(<App />)
+  await userEvent.click(await screen.findByRole('button', { name: 'Washa dark mode' }))
+  expect(document.documentElement.dataset.theme).toBe('dark')
+  expect(localStorage.getItem('theme')).toBe('dark')
+  await userEvent.click(screen.getByRole('button', { name: 'Washa light mode' }))
+  expect(document.documentElement.dataset.theme).toBe('light')
 })
 
 test('a wrong phone number is not sent', async () => {
