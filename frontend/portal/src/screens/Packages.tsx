@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { WifiPackage } from '../api'
+import { TimeRing } from '../art'
 import { price } from '../format'
 import { packageName } from '../text'
 import type { Language, Text } from '../text'
@@ -38,17 +39,25 @@ export function Packages({ t, language, packages, notice, onChoose, onAlreadyPai
         {packages.map((item) => (
           <label
             key={item.id}
-            className="flex min-h-20 cursor-pointer items-center gap-4 rounded-2xl border-2 border-line bg-surface px-5 has-checked:border-primary has-checked:bg-selected has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-link"
+            className="flex min-h-24 cursor-pointer items-center gap-3 rounded-3xl border-2 border-line bg-surface px-3.5 transition active:scale-[0.99] has-checked:border-primary has-checked:bg-selected has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-link"
           >
-            <input
-              type="radio"
-              name="package"
-              checked={item.id === chosenId}
-              onChange={() => setChosenId(item.id)}
-              className="size-5 accent-link outline-none"
-            />
-            <span className="flex-1 text-lg font-semibold">{packageName(item, language)}</span>
-            <span className="text-lg font-bold">{price(item.priceTzs)}</span>
+            <span className="relative grid size-12 shrink-0 place-items-center text-primary">
+              <TimeRing seconds={item.durationMinutes * 60} width={13} className="absolute inset-0" />
+              <input
+                type="radio"
+                name="package"
+                checked={item.id === chosenId}
+                onChange={() => setChosenId(item.id)}
+                className="size-5 accent-link outline-none"
+              />
+            </span>
+            <span className="flex-1 whitespace-nowrap">
+              <span className="block text-lg font-bold">{packageName(item, language)}</span>
+              <span className="block text-sm text-muted">
+                {price(Math.round(item.priceTzs / (item.durationMinutes / 60)))}/{t.perHour}
+              </span>
+            </span>
+            <span className="text-lg font-extrabold whitespace-nowrap">{price(item.priceTzs)}</span>
           </label>
         ))}
       </fieldset>
