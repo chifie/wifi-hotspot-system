@@ -1,25 +1,27 @@
 import { useEffect, useId, useRef } from 'react'
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
+import { riseIn, useMotion } from './motion'
 
 export function PageTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-5 flex min-h-11 flex-wrap items-center justify-between gap-3">
-      <h1 className="text-2xl font-bold">{children}</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight">{children}</h1>
       {action}
     </div>
   )
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-line bg-surface ${className}`}>{children}</div>
+  return <div className={`rounded-2xl border border-line bg-surface shadow-soft ${className}`}>{children}</div>
 }
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   kind?: 'primary' | 'secondary' | 'danger'
   small?: boolean
+  wide?: boolean
 }
 
-export function Button({ kind = 'primary', small, type = 'button', ...rest }: ButtonProps) {
+export function Button({ kind = 'primary', small, wide, type = 'button', ...rest }: ButtonProps) {
   const colours = {
     primary: 'border-primary bg-primary text-on-primary',
     secondary: 'border-line bg-surface text-ink hover:bg-selected',
@@ -29,21 +31,36 @@ export function Button({ kind = 'primary', small, type = 'button', ...rest }: Bu
     <button
       {...rest}
       type={type}
-      className={`rounded-lg border font-semibold whitespace-nowrap disabled:opacity-60 ${small ? 'min-h-8 px-3 text-sm' : 'min-h-11 px-4'} ${colours}`}
+      className={`border font-bold whitespace-nowrap transition active:scale-[0.97] disabled:opacity-60 ${small ? 'min-h-8 rounded-lg px-3 text-sm' : 'min-h-12 rounded-xl px-5'} ${wide ? 'w-full' : ''} ${colours}`}
     />
   )
 }
 
-const control = 'min-h-11 w-full rounded-lg border border-line bg-surface px-3'
+const control = 'min-h-12 w-full rounded-xl border-2 border-line bg-surface px-3.5'
 
-export function Input({ label, hint, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string }) {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  label: string
+  hint?: string
+  /** A small button inside the field, on the right. */
+  action?: ReactNode
+}
+
+export function Input({ label, hint, action, ...rest }: InputProps) {
   const id = useId()
   return (
     <div>
       <label htmlFor={id} className="mb-1 block text-sm font-semibold">
         {label}
       </label>
-      <input {...rest} id={id} aria-describedby={hint ? `${id}-hint` : undefined} className={control} />
+      <div className="relative">
+        <input
+          {...rest}
+          id={id}
+          aria-describedby={hint ? `${id}-hint` : undefined}
+          className={`${control} ${action ? 'pr-13' : ''}`}
+        />
+        {action && <span className="absolute inset-y-0 right-1 flex items-center">{action}</span>}
+      </div>
       {hint && (
         <p id={`${id}-hint`} className="mt-1 text-sm text-muted">
           {hint}
@@ -116,10 +133,10 @@ interface TableProps<T> {
 export function Table<T extends { id: number }>({ label, columns, rows, error, empty }: TableProps<T>) {
   return (
     <Card>
-      <div className="overflow-x-auto rounded-xl" tabIndex={0} role="region" aria-label={label}>
+      <div className="overflow-x-auto rounded-2xl" tabIndex={0} role="region" aria-label={label}>
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-line text-muted">
+            <tr className="border-b border-line bg-selected text-muted">
               {columns.map((column) => (
                 <th
                   key={column.title}
@@ -137,7 +154,7 @@ export function Table<T extends { id: number }>({ label, columns, rows, error, e
                 {columns.map((column) => (
                   <td
                     key={column.title}
-                    className={`px-4 py-2.5 whitespace-nowrap ${column.right ? 'text-right tabular-nums' : ''}`}
+                    className={`px-4 py-3.5 whitespace-nowrap ${column.right ? 'text-right tabular-nums' : ''}`}
                   >
                     {column.cell(row)}
                   </td>
@@ -186,6 +203,7 @@ export function Pager({ page, size = 20, total = 0, onChange }: PagerProps) {
 /** The browser's own dialog: it traps the focus and closes with Escape. */
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const body = useMotion<HTMLDivElement>(riseIn)
   const id = useId()
   useEffect(() => dialog.current?.showModal(), [])
   return (
@@ -193,12 +211,12 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
       ref={dialog}
       aria-labelledby={id}
       onClose={onClose}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-6 text-ink backdrop:bg-black/50"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-6 text-ink shadow-soft backdrop:bg-black/50"
     >
       <h2 id={id} className="mb-4 text-xl font-bold">
         {title}
       </h2>
-      {children}
+      <div ref={body}>{children}</div>
     </dialog>
   )
 }
