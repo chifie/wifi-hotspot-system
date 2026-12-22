@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ApiError, getPurchase } from '../api'
+import { PhoneWaves } from '../art'
 import type { Text } from '../text'
-import { Button, Card, Spinner, Title } from '../ui'
+import { Button, Title } from '../ui'
 
 const POLL_EVERY = 3_000
 const ALLOW_CANCEL_AFTER = 120_000
@@ -48,9 +49,8 @@ export function Waiting({ t, purchaseId, onPaid, onFailed, onCancel }: Props) {
   }, [purchaseId, onPaid, onFailed])
 
   return (
-    <Card>
-      <div className="space-y-5 py-4 text-center">
-        <Spinner className="size-14 text-primary" />
+    <div className="space-y-4 text-center">
+        <PhoneWaves />
         <Title>{t.waitingTitle}</Title>
         <p className="text-muted">{t.waitingText}</p>
         <p role="status" className="text-sm text-muted">
@@ -61,7 +61,6 @@ export function Waiting({ t, purchaseId, onPaid, onFailed, onCancel }: Props) {
             {t.cancel}
           </Button>
         )}
-      </div>
-    </Card>
+    </div>
   )
 }
