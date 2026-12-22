@@ -11,7 +11,7 @@ npm run build   # keep the total under 150 KB gzipped
 ```
 
 The backend must be running on port 8080. In real use the router adds `?mac=...`; during development type any MAC address yourself.
-To approve a payment without real money: `curl -X POST localhost:8080/api/dev/payments/ID/confirm`
+During development the waiting screen shows a demo box that approves or refuses the payment without real money. The built version does not have it.
 
 - `src/App.tsx` decides which screen is open
 - `src/screens/` one file per screen
