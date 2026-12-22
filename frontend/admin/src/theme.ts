@@ -5,9 +5,14 @@ type Theme = 'light' | 'dark'
 const KEY = 'theme'
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
 
+// Some captive-portal browsers have no storage, so every access may fail.
 function saved(): Theme | null {
-  const value = localStorage.getItem(KEY)
-  return value === 'light' || value === 'dark' ? value : null
+  try {
+    const value = localStorage.getItem(KEY)
+    return value === 'light' || value === 'dark' ? value : null
+  } catch {
+    return null
+  }
 }
 
 function apply(theme: Theme | null) {
@@ -21,7 +26,7 @@ function subscribe(listener: () => void) {
   return () => systemDark.removeEventListener('change', listener)
 }
 
-/** Follows the computer's setting until the admin uses the switch. */
+/** Follows the device's setting until someone uses the switch. */
 export function useTheme() {
   const system: Theme = useSyncExternalStore(subscribe, () => systemDark.matches) ? 'dark' : 'light'
   const [chosen, setChosen] = useState(saved)
@@ -29,7 +34,11 @@ export function useTheme() {
 
   function toggle() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
-    localStorage.setItem(KEY, next)
+    try {
+      localStorage.setItem(KEY, next)
+    } catch {
+      // The choice still works until the page is closed.
+    }
     apply(next)
     setChosen(next)
   }
