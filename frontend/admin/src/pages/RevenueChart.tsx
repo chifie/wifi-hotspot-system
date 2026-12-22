@@ -1,13 +1,14 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { Dashboard } from '../api'
 import { compact, money, shortDay } from '../format'
+import { wantsCalm } from '../motion'
 
 const axis = { fill: 'var(--text-muted)', fontSize: 12 }
 
 export default function RevenueChart({ days }: { days: Dashboard['last30Days'] }) {
   return (
     <>
-      <div className="h-64">
+      <div className="h-72">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={days} margin={{ top: 8, right: 0, bottom: 0, left: 0 }} barCategoryGap={2}>
             <CartesianGrid vertical={false} stroke="var(--border)" />
@@ -45,7 +46,8 @@ export default function RevenueChart({ days }: { days: Dashboard['last30Days'] }
               fill="var(--primary)"
               radius={[4, 4, 0, 0]}
               maxBarSize={24}
-              isAnimationActive={false}
+              isAnimationActive={!wantsCalm()}
+              animationDuration={700}
             />
           </BarChart>
         </ResponsiveContainer>
