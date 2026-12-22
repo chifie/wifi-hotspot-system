@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { getPackages, getStatus } from './api'
 import type { WifiPackage } from './api'
 import { forgetPurchase, macFromUrl, rememberedPurchase, rememberPurchase } from './device'
+import { Header } from './Header'
+import { riseIn, useMotion } from './motion'
 import { Connected } from './screens/Connected'
+import { DemoPayment } from './screens/DemoPayment'
 import { Message } from './screens/Message'
 import { Packages } from './screens/Packages'
 import { Pay } from './screens/Pay'
@@ -11,6 +15,18 @@ import { Waiting } from './screens/Waiting'
 import { packageName, texts } from './text'
 import type { Language } from './text'
 import { Button, LinkButton, Spinner } from './ui'
+
+/** The white sheet every screen sits on. A new screen brings a new sheet, with its own entrance. */
+function Panel({ children }: { children: ReactNode }) {
+  const ref = useMotion<HTMLDivElement>((element) => {
+    if (element.firstElementChild) riseIn(element.firstElementChild)
+  })
+  return (
+    <div ref={ref} className="rounded-3xl border border-line bg-surface p-5 shadow-soft">
+      {children}
+    </div>
+  )
+}
 
 /** Exactly one screen is open at a time, and each carries only the data it needs. */
 type Screen =
@@ -118,7 +134,12 @@ export default function App() {
           />
         )
       case 'waiting':
-        return <Waiting t={t} purchaseId={screen.purchaseId} onPaid={paid} onFailed={failed} onCancel={paid} />
+        return (
+          <>
+            <Waiting t={t} purchaseId={screen.purchaseId} onPaid={paid} onFailed={failed} onCancel={paid} />
+            {import.meta.env.DEV && <DemoPayment t={t} purchaseId={screen.purchaseId} />}
+          </>
+        )
       case 'connected':
         return (
           <Connected
@@ -145,30 +166,11 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-dvh">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-md items-center justify-between px-4 py-2">
-          <span className="flex items-center gap-2 text-lg font-bold">
-            <img src="/favicon.svg" alt="" className="size-8" />
-            Wi-Fi Hotspot
-          </span>
-          <span className="flex">
-            {(['sw', 'en'] as const).map((code) => (
-              <button
-                key={code}
-                type="button"
-                aria-pressed={language === code}
-                aria-label={code === 'sw' ? 'Kiswahili' : 'English'}
-                onClick={() => setLanguage(code)}
-                className={`min-h-12 min-w-12 rounded-lg font-semibold ${language === code ? 'bg-selected text-ink' : 'text-muted'}`}
-              >
-                {code.toUpperCase()}
-              </button>
-            ))}
-          </span>
-        </div>
-      </header>
-      <main className="mx-auto max-w-md px-4 py-6">{content()}</main>
+    <div className="min-h-dvh pb-8">
+      <Header t={t} language={language} onLanguage={setLanguage} />
+      <main className="relative mx-auto -mt-16 max-w-md px-4">
+        <Panel key={screen.name}>{content()}</Panel>
+      </main>
     </div>
   )
 }
