@@ -3,10 +3,14 @@ import type { WifiPackage } from './api'
 export type Language = 'sw' | 'en'
 
 const sw = {
+  tagline: 'Lipa kwa simu, ingia mtandaoni.',
+  darkMode: 'Washa dark mode',
+  lightMode: 'Washa light mode',
   loading: 'Inapakia…',
   back: 'Rudi',
   choosePackage: 'Chagua kifurushi',
   chooseHint: 'Muda unaanza mara tu malipo yakithibitishwa.',
+  perHour: 'saa',
   noPackages: 'Hakuna vifurushi kwa sasa. Jaribu tena baadaye.',
   timeIsUp: 'Muda wako umeisha. Chagua kifurushi ili kuendelea.',
   next: 'Endelea',
@@ -46,13 +50,21 @@ const sw = {
   packageGone: 'Kifurushi hiki hakipatikani tena. Chagua kingine.',
   paymentNotStarted: 'Imeshindikana kuanzisha malipo. Jaribu tena.',
   network: 'Mtandao unasumbua. Jaribu tena.',
+  demoTitle: 'Demo: simu ya mteja',
+  demoText: 'Hakuna pesa halisi. Chagua mteja anachofanya kwenye simu yake.',
+  demoApprove: 'Weka PIN na ulipe',
+  demoRefuse: 'Kataa malipo',
 }
 
 const en: typeof sw = {
+  tagline: 'Pay by phone, get online.',
+  darkMode: 'Switch to dark mode',
+  lightMode: 'Switch to light mode',
   loading: 'Loading…',
   back: 'Back',
   choosePackage: 'Choose a package',
   chooseHint: 'Your time starts as soon as the payment is confirmed.',
+  perHour: 'hour',
   noPackages: 'There are no packages right now. Please try again later.',
   timeIsUp: 'Your time is up. Choose a package to continue.',
   next: 'Continue',
@@ -92,6 +104,10 @@ const en: typeof sw = {
   packageGone: 'This package is no longer available. Choose another one.',
   paymentNotStarted: 'The payment could not be started. Try again.',
   network: 'The connection is weak. Try again.',
+  demoTitle: "Demo: the customer's phone",
+  demoText: 'No real money. Choose what the customer does on their phone.',
+  demoApprove: 'Enter PIN and pay',
+  demoRefuse: 'Refuse the payment',
 }
 
 export const texts = { sw, en }
