@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { TimeRing } from '../art'
 import { countdown, endTime } from '../format'
 import type { Language, Text } from '../text'
-import { Button, Card, StatusIcon, Title } from '../ui'
+import { Button, Title } from '../ui'
 
 interface Props {
   t: Text
@@ -27,33 +28,35 @@ export function Connected({ t, language, endsAt, packageLabel, onAddTime, onTime
     return () => clearInterval(timer)
   }, [endsAt, onTimeUp])
 
+  const secondsLeft = (endsAt - now) / 1_000
+
   return (
-    <div className="space-y-5">
-      <Card>
-        <div className="space-y-4 py-2 text-center">
-          <StatusIcon kind="success" />
-          <Title>{t.connectedTitle}</Title>
-          <p className="text-muted">{t.connectedText}</p>
-          <div>
-            <p className="text-sm text-muted">{t.timeLeft}</p>
-            <p role="timer" className="text-5xl font-bold text-success tabular-nums">
-              {countdown((endsAt - now) / 1_000)}
-            </p>
-          </div>
-          <dl className="space-y-2 border-t border-line pt-4 text-left">
-            {packageLabel && (
-              <div className="flex justify-between gap-4">
-                <dt className="text-muted">{t.package}</dt>
-                <dd className="font-semibold">{packageLabel}</dd>
-              </div>
-            )}
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted">{t.endsAt}</dt>
-              <dd className="text-right font-semibold">{endTime(new Date(endsAt), new Date(now), language)}</dd>
-            </div>
-          </dl>
+    <div className="space-y-5 text-center">
+      <div>
+        <Title>{t.connectedTitle}</Title>
+        <p className="mt-1 text-muted">{t.connectedText}</p>
+      </div>
+      <div className="relative mx-auto grid size-60 place-items-center text-success">
+        <TimeRing seconds={secondsLeft} width={7} className="absolute inset-0" />
+        <div>
+          <p className="text-sm font-semibold text-muted">{t.timeLeft}</p>
+          <p role="timer" className="text-[2.6rem] leading-tight font-extrabold tracking-tight tabular-nums">
+            {countdown(secondsLeft)}
+          </p>
         </div>
-      </Card>
+      </div>
+      <dl className="space-y-2 rounded-2xl bg-selected px-4 py-3 text-left">
+        {packageLabel && (
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted">{t.package}</dt>
+            <dd className="font-bold">{packageLabel}</dd>
+          </div>
+        )}
+        <div className="flex justify-between gap-4">
+          <dt className="shrink-0 text-muted">{t.endsAt}</dt>
+          <dd className="text-right font-bold">{endTime(new Date(endsAt), new Date(now), language)}</dd>
+        </div>
+      </dl>
       <Button secondary onClick={onAddTime}>
         {t.addTime}
       </Button>
