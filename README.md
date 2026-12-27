@@ -1,6 +1,6 @@
 # wifi-hotspot-system
 Captive-portal Wi-Fi hotspot with mobile-money payments, time-based access and an admin dashboard. React + Spring Boot + PostgreSQL + Docker.
-CI enabled
+[![CI](https://github.com/chifie/wifi-hotspot-system/actions/workflows/ci.yml/badge.svg)](https://github.com/chifie/wifi-hotspot-system/actions/workflows/ci.yml)
 
 ## Payments
 
