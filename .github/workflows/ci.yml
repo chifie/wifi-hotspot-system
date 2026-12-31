@@ -99,3 +99,27 @@ jobs:
             ghcr.io/chifie/hotspot-backend:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # 6. Staging: runs by itself after every push to main
+  deploy-staging:
+    needs: docker
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Deploy to staging (placeholder until we have a server)
+        run: |
+          echo "Deploying ghcr.io/chifie/hotspot-backend:${{ github.sha }} to STAGING"
+          echo "Later: ssh into the staging server, docker compose pull && docker compose up -d"
+
+  # 7. Production: waits until a reviewer clicks "Approve and deploy"
+  deploy-production:
+    needs: deploy-staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy to production (placeholder until we have a server)
+        run: |
+          echo "Approved by: ${{ github.triggering_actor }}"
+          echo "Deploying ghcr.io/chifie/hotspot-backend:${{ github.sha }} to PRODUCTION"
