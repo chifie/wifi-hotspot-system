@@ -7,9 +7,29 @@ services:
       POSTGRES_USER: hotspot
       POSTGRES_PASSWORD: hotspot_dev
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotspot -d hotspot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ../backend
+    image: hotspot-backend:dev
+    container_name: hotspot-api
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/hotspot
+      DB_USER: hotspot
+      DB_PASSWORD: hotspot_dev
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
